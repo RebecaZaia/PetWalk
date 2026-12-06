@@ -1,0 +1,23 @@
+{
+    "name": "PetWalk - Passeios com seu Pet",
+    "short_name": "PetWalk",
+    "description": "Organize os passeios, acompanhe trajetos e salve lugares favoritos para seu pet.",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#F4EBDD",
+    "theme_color": "#344D40",
+    "icons": [
+        {
+            "src": "./icons/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "./icons/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}

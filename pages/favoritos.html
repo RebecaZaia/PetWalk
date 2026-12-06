@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#344D40">
+    <title>PetWalk | Favoritos</title>
+    <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <a href="../index.html" class="logo">
+                <img src="../icons/icon-192.png" alt="Logo PetWalk">
+                <span>PetWalk</span>
+            </a>
+
+            <p class="menu-label">MENU</p>
+
+            <nav class="menu">
+                <a href="../index.html" class="menu-link"><span>⌂</span> Início</a>
+                <a href="./passeios.html" class="menu-link"><span>♧</span> Passeios</a>
+                <a href="./historico.html" class="menu-link"><span>◷</span> Histórico</a>
+                <a href="./favoritos.html" class="menu-link ativo"><span>♡</span> Favoritos</a>
+                <a href="./pets.html" class="menu-link"><i data-lucide="paw-print"></i> Meus pets</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Feito com carinho para quem ama seus pets.</p>
+            </div>
+        </aside>
+
+        <main class="conteudo">
+            <header class="topbar">
+                <div>
+                    <p class="saudacao">LUGARES ESPECIAIS</p>
+                    <h1>Favoritos</h1>
+                </div>
+            </header>
+
+            <section class="secao">
+                <h2>Adicionar local</h2>
+                <p class="estado-vazio">Guarde lugares interessantes para passear.</p>
+
+                <form id="form-favorito" class="card-conteudo">
+                    <label for="nome-local">Nome do local *</label>
+                    <input type="text" id="nome-local" name="nome" required>
+
+                    <label for="observacoes">Observações</label>
+                    <textarea id="observacoes" name="observacoes" rows="3"></textarea>
+
+                    <button type="button" id="btn-local-favorito" class="botao">
+                        Usar minha localização
+                    </button>
+
+                    <p id="status-local" class="estado-vazio" aria-live="polite"></p>
+
+                    <button type="submit" class="botao botao-destaque">
+                        Salvar favorito
+                    </button>
+                </form>
+            </section>
+
+            <section class="secao">
+                <h2>Locais salvos</h2>
+
+                <div id="lista-favoritos" class="lista-pets">
+                    <p class="estado-vazio">Você ainda não salvou nenhum local.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../js/db.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/nativos.js"></script>
+    <script src="../js/favoritos.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#344D40">
+    <title>PetWalk | Passeios</title>
+    <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="stylesheet" href="../style.css">
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <a href="../index.html" class="logo">
+                <img src="../icons/icon-192.png" alt="Logo PetWalk">
+                <span>PetWalk</span>
+            </a>
+
+            <p class="menu-label">MENU</p>
+
+            <nav class="menu">
+                <a href="../index.html" class="menu-link"><span>⌂</span> Início</a>
+                <a href="./passeios.html" class="menu-link ativo"><span>♧</span> Passeios</a>
+                <a href="./historico.html" class="menu-link"><span>◷</span> Histórico</a>
+                <a href="./favoritos.html" class="menu-link"><span>♡</span> Favoritos</a>
+                <a href="./pets.html" class="menu-link"><i data-lucide="paw-print"></i> Meus pets</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Feito com carinho para quem ama seus pets.</p>
+            </div>
+        </aside>
+
+        <main class="conteudo">
+            <header class="topbar">
+                <div>
+                    <p class="saudacao">EXPLORE COM SEU PET</p>
+                    <h1>Passeios</h1>
+                </div>
+            </header>
+
+            <section class="secao">
+                <h2>Novo passeio</h2>
+                <p class="estado-vazio">Escolha seu pet e prepare-se para começar.</p>
+
+                <div class="card-conteudo">
+                    <label for="pet-passeio">Qual pet vai passear?</label>
+                    <select id="pet-passeio" required>
+                        <option value="">Selecione um pet</option>
+                    </select>
+
+                    <div class="campo-formulario">
+                        <label for="intervalo-agua">Lembrar de oferecer água a cada:</label>
+                        <select id="intervalo-agua">
+                            <option value="10">10 minutos</option>
+                            <option value="15" selected>15 minutos</option>
+                            <option value="20">20 minutos</option>
+                            <option value="30">30 minutos</option>
+                        </select>
+                    </div>
+
+                    <p id="status-lembrete" class="estado-vazio" aria-live="polite">
+                        Lembretes de hidratação a cada 15 minutos.
+                    </p>
+
+                    <div class="acoes-passeio">
+                        <button type="button" id="btn-iniciar" class="botao botao-destaque">
+                            Iniciar passeio
+                        </button>
+
+                        <button type="button" id="btn-finalizar" class="botao" disabled>
+                            Finalizar passeio
+                        </button>
+                    </div>
+
+                    <p id="status-passeio" class="estado-vazio" aria-live="polite">
+                        Nenhum passeio em andamento.
+                    </p>
+                </div>
+            </section>
+
+            <section class="secao">
+                <h2>Acompanhamento</h2>
+
+                <div class="resumo">
+                    <article class="card-resumo">
+                        <div>
+                            <p>Distância percorrida</p>
+                            <strong id="distancia">0 m</strong>
+                        </div>
+                    </article>
+
+                    <article class="card-resumo">
+                        <div>
+                            <p>Duração</p>
+                            <strong id="duracao">00:00</strong>
+                        </div>
+                    </article>
+                </div>
+
+                <div id="mapa" class="card-conteudo">
+                    <p class="estado-vazio">
+                        O mapa será exibido quando a localização estiver disponível.
+                    </p>
+                </div>
+
+                <button type="button" id="btn-foto" class="botao" disabled>
+                    Registrar fotografia
+                </button>
+
+                <div id="camera-container"></div>
+                <div id="fotos-passeio"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../js/db.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/nativos.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="../js/passeios.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

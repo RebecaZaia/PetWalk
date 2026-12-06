@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#344D40">
+    <meta name="description" content="Organize e acompanhe os passeios do seu pet com o PetWalk.">
+
+    <title>PetWalk | Início</title>
+
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <a href="./index.html" class="logo">
+                <img src="./icons/icon-192.png" alt="Logo PetWalk">
+                <span>PetWalk</span>
+            </a>
+
+            <p class="menu-label">MENU</p>
+
+            <nav class="menu">
+                <a href="./index.html" class="menu-link ativo"><span>⌂</span> Início</a>
+                <a href="./pages/passeios.html" class="menu-link"><span>♧</span> Passeios</a>
+                <a href="./pages/historico.html" class="menu-link"><span>◷</span> Histórico</a>
+                <a href="./pages/favoritos.html" class="menu-link"><span>♡</span> Favoritos</a>
+                <a href="./pages/pets.html" class="menu-link"><i data-lucide="paw-print"></i> Meus pets</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Feito com carinho para quem ama seus pets.</p>
+            </div>
+        </aside>
+
+        <main class="conteudo">
+            <header class="topbar">
+                <div>
+                    <p class="saudacao">SEU ESPAÇO PET</p>
+                    <h1>Início</h1>
+                </div>
+                <span class="status-conexao" id="status">Conectando...</span>
+            </header>
+
+            <section class="boas-vindas">
+                <div>
+                    <span class="tag">UM NOVO DIA, UM NOVO PASSEIO</span>
+                    <h2>Vamos aproveitar o dia? 🐾</h2>
+                    <p>Organize a rotina e acompanhe os momentos ao lado do seu pet.</p>
+                    <a href="./pages/passeios.html" class="botao botao-destaque">
+                        Iniciar passeio
+                    </a>
+                </div>
+            </section>
+
+            <section class="resumo">
+                <article class="card-resumo">
+                    <span class="resumo-icone">🐶</span>
+                    <div>
+                        <p>Pets cadastrados</p>
+                        <strong id="total-pets">0</strong>
+                    </div>
+                </article>
+
+                <article class="card-resumo">
+                    <span class="resumo-icone">🐾</span>
+                    <div>
+                        <p>Passeios realizados</p>
+                        <strong id="total-passeios">0</strong>
+                    </div>
+                </article>
+            </section>
+
+            <section class="secao">
+                <div class="secao-titulo">
+                    <div>
+                        <p class="subtitulo">SEUS COMPANHEIROS</p>
+                        <h2>Meus pets</h2>
+                    </div>
+                    <a href="./pages/pets.html" class="link-texto">Ver todos</a>
+                </div>
+
+                <div id="resumo-pets" class="lista-pets">
+                    <p class="estado-vazio">Você ainda não cadastrou nenhum pet.</p>
+                </div>
+            </section>
+
+            <section class="secao">
+                <div class="secao-titulo">
+                    <div>
+                        <p class="subtitulo">SUAS ATIVIDADES</p>
+                        <h2>Último passeio</h2>
+                    </div>
+                    <a href="./pages/historico.html" class="link-texto">Ver histórico</a>
+                </div>
+
+                <div id="ultimo-passeio" class="card-conteudo">
+                    <p class="estado-vazio">Nenhum passeio registrado ainda.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="./js/db.js"></script>
+    <script src="./js/app.js"></script>
+    <script src="./js/inicio.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>
