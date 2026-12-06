@@ -6,7 +6,7 @@ const avisoPet = document.querySelector("#aviso-pet");
 function mostrarPets() {
     return listar("pets").then((pets) => {
         if (pets.length === 0) {
-            listaPets.innerHTML = `p class="estado-vazio">Você ainda não cadastrou nenhum pet.</p>`;
+            listaPets.innerHTML = `<p class="estado-vazio">Você ainda não cadastrou nenhum pet.</p>`;
             return;
         }
         listaPets.innerHTML = pets.map((pet) => itemPetHTML(pet)).join("");
