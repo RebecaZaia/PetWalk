@@ -1,4 +1,4 @@
-const CACHE_NAME = "petwalk-v2";
+const CACHE_NAME = "petwalk-v3";
 
 const SHELL = [
     "./",
