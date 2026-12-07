@@ -128,7 +128,7 @@ a { color: inherit; text-decoration: none; }
 
 .botao:disabled { opacity: 0.45; cursor: not-allowed; transform: none;}
 
-/* Botões dos formulários */
+
 form .botao { align-self: flex-start; margin-top: 12px; }
 
 .botao-destaque { background: var(--pessego); color: var(--verde-escuro); }
@@ -238,9 +238,7 @@ form .botao { align-self: flex-start; margin-top: 12px; }
 
 .menu-link svg { width: 20px;  height: 20px; stroke-width: 1.8; flex-shrink: 0; }
 
-/* ========================================
-   FORMULÁRIOS E CAMPOS
-======================================== */
+
 
 form.card-conteudo { display: flex; flex-direction: column; gap: 10px; }
 
@@ -306,9 +304,7 @@ form.card-conteudo { display: flex; flex-direction: column; gap: 10px; }
     background-color: #d8e3d1;
 }
 
-/* ========================================
-   PÁGINA DE PASSEIOS
-======================================== */
+
 
 .acoes-passeio { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
 
@@ -322,7 +318,7 @@ form.card-conteudo { display: flex; flex-direction: column; gap: 10px; }
 
 #mapa .estado-vazio { padding: 30px 15px; text-align: center; }
 
-/* Câmera e fotografias */
+
 #camera-container {
     display: flex;
     flex-direction: column;
@@ -351,9 +347,6 @@ form.card-conteudo { display: flex; flex-direction: column; gap: 10px; }
     border-radius: 12px;
 }
 
-/* ========================================
-   RESPONSIVIDADE
-======================================== */
 
 @media (max-width: 600px) {
     form.card-conteudo { padding: 18px; }
@@ -371,9 +364,7 @@ form.card-conteudo { display: flex; flex-direction: column; gap: 10px; }
 }
 
 
-/* ========================================
-   CARDS DOS PETS
-======================================== */
+
 
 .lista-pets {
     display: grid;
@@ -507,9 +498,7 @@ form.card-conteudo { display: flex; flex-direction: column; gap: 10px; }
     }
 }
 
-/* ========================================
-   CARDS DOS LOCAIS FAVORITOS
-======================================== */
+
 
 #lista-favoritos {
     display: grid;
