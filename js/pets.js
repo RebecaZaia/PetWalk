@@ -2,7 +2,7 @@ const formPet = document.querySelector("#form-pet");
 const listaPets = document.querySelector("#lista-pets");
 const avisoPet = document.querySelector("#aviso-pet");
 
-// Exibe os pets cadastrados
+
 function mostrarPets() {
     return listar("pets").then((pets) => {
         if (pets.length === 0) {
@@ -13,7 +13,7 @@ function mostrarPets() {
     });
 }
 
-// Monta o HTML de cada pet
+
 function itemPetHTML(pet) {
     const foto = pet.foto
         ? `<img src="${pet.foto}" alt="Foto de ${pet.nome}">`
@@ -47,7 +47,7 @@ function itemPetHTML(pet) {
     `;
 }
 
-// Converte a fotografia em uma URL de dados
+
 function converterFoto(arquivo) {
     return new Promise((resolve, reject) => {
         if (!arquivo) {
@@ -61,12 +61,12 @@ function converterFoto(arquivo) {
     });
 }
 
-// Cadastra um novo pet
+
 function cadastrarPet(pet) {
     return salvar("pets", pet).then(() => mostrarPets());
 }
 
-// Exclui um pet
+
 function removerPet(id) {
     const confirmar = window.confirm("Deseja realmente excluir este pet?");
 
@@ -81,7 +81,7 @@ function removerPet(id) {
         });
 }
 
-// Envio do formulário
+
 formPet.addEventListener("submit", (evento) => {
     evento.preventDefault();
 
@@ -124,7 +124,7 @@ formPet.addEventListener("submit", (evento) => {
         });
 });
 
-// Carrega os pets ao abrir a página
+
 mostrarPets().catch((erro) => {
     console.error("Erro ao carregar pets:", erro);
     avisoPet.textContent = "Não foi possível carregar os pets.";
