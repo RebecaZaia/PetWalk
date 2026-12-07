@@ -5,7 +5,7 @@ const elementoMapaHistorico = document.querySelector("#mapa-historico");
 
 let mapaHistorico = null;
 
-// Formata a data e o horário
+
 function formatarData(data) {
     return new Date(data).toLocaleString("pt-BR", {
         day: "2-digit",
@@ -16,7 +16,7 @@ function formatarData(data) {
     });
 }
 
-// Formata a distância
+
 function formatarDistancia(distancia) {
     if (!distancia || distancia < 1000) {
         return `${Math.round(distancia || 0)} m`;
@@ -24,7 +24,7 @@ function formatarDistancia(distancia) {
     return `${(distancia / 1000).toFixed(2)} km`;
 }
 
-// Formata a duração
+
 function formatarDuracao(segundos) {
     const horas = Math.floor(segundos / 3600);
     const minutos = Math.floor((segundos % 3600) / 60);
@@ -38,7 +38,7 @@ function formatarDuracao(segundos) {
     return `${formatar(minutos)}:${formatar(segundosRestantes)}`;
 }
 
-// Evita interpretar dados cadastrados como HTML
+
 function escaparHTML(texto) {
     return String(texto ?? "").replace(/[&<>"']/g, (caractere) => {
         const caracteres = {
@@ -52,7 +52,7 @@ function escaparHTML(texto) {
     });
 }
 
-// Exibe todos os passeios salvos
+
 function mostrarHistorico() {
     return Promise.all([
         listar("passeios"),
@@ -63,7 +63,7 @@ function mostrarHistorico() {
             return;
         }
 
-        // Mostra primeiro os passeios mais recentes
+        
         passeios.sort((a, b) => {
             return new Date(b.fim || b.inicio) - new Date(a.fim || a.inicio);
         });
@@ -102,7 +102,7 @@ function mostrarHistorico() {
     });
 }
 
-// Abre os detalhes de um passeio
+
 function abrirDetalhesPasseio(id) {
     Promise.all([
         buscar("passeios", id),
@@ -151,7 +151,7 @@ function abrirDetalhesPasseio(id) {
     });
 }
 
-// Exibe o trajeto registrado no mapa
+
 function mostrarMapaHistorico(coordenadas) {
     if (mapaHistorico) {
         mapaHistorico.remove();
@@ -209,7 +209,7 @@ function mostrarMapaHistorico(coordenadas) {
     setTimeout(() => mapaHistorico.invalidateSize(), 100);
 }
 
-// Volta para a lista de passeios
+
 function fecharDetalhesPasseio() {
     detalhesPasseio.hidden = true;
     listaHistorico.hidden = false;
@@ -220,7 +220,7 @@ function fecharDetalhesPasseio() {
     }
 }
 
-// Exclui um passeio do histórico
+
 function removerPasseio(id) {
     const confirmar = window.confirm("Deseja realmente excluir este passeio? Essa ação não pode ser desfeita.");
 
@@ -239,7 +239,7 @@ function removerPasseio(id) {
         });
 }
 
-// Carrega o histórico ao abrir a página
+
 mostrarHistorico().catch((erro) => {
     console.error("Erro ao carregar histórico:", erro);
     listaHistorico.innerHTML = `<p class="estado-vazio">Não foi possível carregar o histórico.</p>`;
