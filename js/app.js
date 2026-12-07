@@ -17,7 +17,7 @@ window.addEventListener("offline", atualizarStatus);
 
 atualizarStatus();
 
-// Registro do Service Worker
+
 if ("serviceWorker" in navigator) {
     const caminhoSW = new URL("../sw.js", document.currentScript.src);
 
