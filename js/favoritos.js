@@ -7,7 +7,7 @@ const listaFavoritos = document.querySelector("#lista-favoritos");
 
 let localAtual = null;
 
-// Evita interpretar dados cadastrados como HTML
+
 function escaparHTML(texto) {
     return String(texto ?? "").replace(/[&<>"']/g, (caractere) => {
         const caracteres = {
@@ -22,7 +22,7 @@ function escaparHTML(texto) {
     });
 }
 
-// Obtém a localização atual pelo GPS
+
 function obterLocalFavorito() {
     statusLocal.textContent = "Obtendo sua localização...";
     btnLocalFavorito.disabled = true;
@@ -50,7 +50,7 @@ function obterLocalFavorito() {
         });
 }
 
-// Exibe os lugares favoritos
+
 function mostrarFavoritos() {
     return listar("favoritos").then((favoritos) => {
         if (favoritos.length === 0) {
@@ -92,7 +92,7 @@ function mostrarFavoritos() {
     });
 }
 
-// Salva um novo lugar favorito
+
 function salvarFavorito(evento) {
     evento.preventDefault();
 
@@ -130,7 +130,7 @@ function salvarFavorito(evento) {
         });
 }
 
-// Exclui um lugar favorito
+
 function removerFavorito(id) {
     const confirmar = window.confirm("Deseja realmente excluir este lugar dos favoritos?");
 
@@ -147,11 +147,11 @@ function removerFavorito(id) {
         });
 }
 
-// Eventos
+
 btnLocalFavorito.addEventListener("click", obterLocalFavorito);
 formFavorito.addEventListener("submit", salvarFavorito);
 
-// Carrega os favoritos ao abrir a página
+
 mostrarFavoritos().catch((erro) => {
     console.error("Erro ao carregar favoritos:", erro);
     statusLocal.textContent = "Não foi possível carregar os favoritos.";
