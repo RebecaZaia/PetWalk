@@ -5,7 +5,7 @@ function aviso(texto, seletor = "#aviso-pet") {
     }
 }
 
-// Obtém a localização atual
+
 function pegarLocalizacao() {
     return new Promise((resolve, reject) => {
         if (!("geolocation" in navigator)) {
@@ -32,7 +32,7 @@ function pegarLocalizacao() {
     });
 }
 
-// Acompanha a localização durante o passeio
+
 function acompanharLocalizacao(atualizar, erro) {
     if (!("geolocation" in navigator)) {
         erro(new Error("Seu navegador não oferece suporte ao GPS."));
@@ -57,14 +57,14 @@ function acompanharLocalizacao(atualizar, erro) {
     );
 }
 
-// Interrompe o acompanhamento da localização
+
 function pararAcompanhamento(id) {
     if (id !== null && id !== undefined) {
         navigator.geolocation.clearWatch(id);
     }
 }
 
-// Cria um link para visualizar a localização no OpenStreetMap
+
 function linkMapa(local) {
     return (
         "https://www.openstreetmap.org/" +
@@ -73,7 +73,7 @@ function linkMapa(local) {
     );
 }
 
-// Compartilha informações
+
 function compartilhar(texto) {
     if (navigator.share) {
         return navigator.share({
@@ -91,7 +91,7 @@ function compartilhar(texto) {
     aviso("Compartilhamento indisponível.", "#status-passeio");
 }
 
-// Solicita permissão para notificações
+
 function pedirPermissao() {
     if (!("Notification" in window)) {
         return Promise.resolve("indisponível");
@@ -99,7 +99,7 @@ function pedirPermissao() {
     return Notification.requestPermission();
 }
 
-// Exibe uma notificação
+
 function notificar(titulo, corpo) {
     if (!("Notification" in window)) {
         return Promise.resolve();
