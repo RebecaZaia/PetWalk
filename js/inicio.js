@@ -9,7 +9,7 @@ function mostrarInicio() {
     });
 }
 
-// Atualiza os números do painel
+
 function atualizarContadores(pets, passeios) {
     const totalPets = document.querySelector("#total-pets");
     const totalPasseios = document.querySelector("#total-passeios");
@@ -23,7 +23,7 @@ function atualizarContadores(pets, passeios) {
     }
 }
 
-// Exibe os pets cadastrados na página inicial
+
 function mostrarResumoPets(pets) {
     const resumo = document.querySelector("#resumo-pets");
 
@@ -51,7 +51,7 @@ function mostrarResumoPets(pets) {
     }).join("");
 }
 
-// Exibe o passeio mais recente
+
 function mostrarUltimoPasseio(passeios, pets) {
     const ultimo = document.querySelector("#ultimo-passeio");
 
@@ -82,7 +82,7 @@ function mostrarUltimoPasseio(passeios, pets) {
     `;
 }
 
-// Carrega os dados ao abrir a página
+
 mostrarInicio().catch((erro) => {
     console.error("Erro ao carregar página inicial:", erro);
 });
