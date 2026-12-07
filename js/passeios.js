@@ -8,18 +8,18 @@ const elementoMapa = document.querySelector("#mapa");
 const selectIntervaloAgua = document.querySelector("#intervalo-agua");
 const statusLembrete = document.querySelector("#status-lembrete");
 
-// Dados do passeio em andamento
+
 let passeioAtual = null;
 let idAcompanhamento = null;
 let intervaloDuracao = null;
 let intervaloAgua = null;
 
-// Elementos do mapa
+
 let mapa = null;
 let linhaTrajeto = null;
 let marcadorAtual = null;
 
-// Carrega os pets cadastrados no seletor
+
 function carregarPets() {
     return listar("pets").then((pets) => {
         selectPet.innerHTML = `<option value="">Selecione um pet</option>`;
@@ -30,7 +30,7 @@ function carregarPets() {
     });
 }
 
-// Calcula a distância entre duas coordenadas
+
 function calcularDistancia(ponto1, ponto2) {
     const raioTerra = 6371000;
 
@@ -53,7 +53,7 @@ function calcularDistancia(ponto1, ponto2) {
     return raioTerra * c;
 }
 
-// Formata a distância para exibição
+
 function formatarDistancia(distancia) {
     if (distancia < 1000) {
         return `${Math.round(distancia)} m`;
@@ -61,7 +61,7 @@ function formatarDistancia(distancia) {
     return `${(distancia / 1000).toFixed(2)} km`;
 }
 
-// Formata a duração
+
 function formatarDuracao(segundos) {
     const horas = Math.floor(segundos / 3600);
     const minutos = Math.floor((segundos % 3600) / 60);
@@ -76,7 +76,7 @@ function formatarDuracao(segundos) {
     return `${formatar(minutos)}:${formatar(segundosRestantes)}`;
 }
 
-// Inicializa o mapa
+
 function iniciarMapa(local) {
     if (typeof L === "undefined") {
         elementoMapa.innerHTML = `<p class="estado-vazio">Não foi possível carregar o mapa. Verifique sua conexão.</p>`;
@@ -103,7 +103,7 @@ function iniciarMapa(local) {
     mapa.invalidateSize();
 }
 
-// Atualiza a posição no mapa
+
 function atualizarMapa(local) {
     if (!mapa) return;
     const coordenada = [local.lat, local.lon];
@@ -112,11 +112,11 @@ function atualizarMapa(local) {
     mapa.setView(coordenada, mapa.getZoom());
 }
 
-// Recebe uma nova localização
+
 function registrarCoordenada(local) {
     if (!passeioAtual) return;
 
-    // Ignora posições com precisão muito baixa
+    
     if (local.precisao > 100) {
         statusPasseio.textContent ="Aguardando uma localização mais precisa...";
         return;
@@ -128,7 +128,7 @@ function registrarCoordenada(local) {
     if (ultima) {
         const distancia = calcularDistancia(ultima, local);
 
-        // Evita registrar pequenas oscilações do GPS
+        
         if (distancia >= 3) {
             passeioAtual.distancia += distancia;
             coordenadas.push(local);
@@ -143,20 +143,20 @@ function registrarCoordenada(local) {
     statusPasseio.textContent = "Passeio em andamento.";
 }
 
-// Atualiza o cronômetro
+
 function atualizarDuracao() {
     if (!passeioAtual) return;
     const segundos = Math.floor((Date.now() - new Date(passeioAtual.inicio).getTime()) / 1000);
     elementoDuracao.textContent = formatarDuracao(segundos);
 }
 
-// Atualiza a mensagem conforme o intervalo escolhido
+
 function atualizarMensagemLembrete() {
     const minutos = Number(selectIntervaloAgua.value);
     statusLembrete.textContent =`Lembretes de hidratação a cada ${minutos} minutos.`;
 }
 
-// Inicia os lembretes de hidratação
+
 function iniciarLembreteAgua() {
     clearInterval(intervaloAgua);
 
@@ -172,7 +172,7 @@ function iniciarLembreteAgua() {
     }, milissegundos);
 }
 
-// Inicia um passeio
+
 function iniciarPasseio() {
     const petId = Number(selectPet.value);
 
@@ -181,7 +181,7 @@ function iniciarPasseio() {
         return;
     }
 
-    // Solicita permissão para enviar notificações
+    
     if ("Notification" in window &&
         Notification.permission === "default") {
         pedirPermissao();
@@ -207,7 +207,7 @@ function iniciarPasseio() {
 
             btnFinalizar.disabled = false;
 
-            // Bloqueia os campos durante o passeio
+           
             selectPet.disabled = true;
             selectIntervaloAgua.disabled = true;
 
@@ -239,7 +239,7 @@ function iniciarPasseio() {
         });
 }
 
-// Finaliza e salva o passeio
+
 function finalizarPasseio() {
     if (!passeioAtual) return;
 
@@ -249,7 +249,7 @@ function finalizarPasseio() {
     clearInterval(intervaloDuracao);
     intervaloDuracao = null;
 
-    // Interrompe os lembretes de hidratação
+    
     clearInterval(intervaloAgua);
     intervaloAgua = null;
 
@@ -265,7 +265,7 @@ function finalizarPasseio() {
             btnIniciar.disabled = false;
             btnFinalizar.disabled = true;
 
-            // Libera os campos novamente
+            
             selectPet.disabled = false;
             selectIntervaloAgua.disabled = false;
 
@@ -284,7 +284,7 @@ function finalizarPasseio() {
 
             statusPasseio.textContent = "Não foi possível salvar o passeio.";
 
-            // Mantém os dados em memória para permitir tentar novamente.
+            
             btnIniciar.disabled = true;
             btnFinalizar.disabled = false;
 
@@ -292,17 +292,17 @@ function finalizarPasseio() {
         });
 }
 
-// Eventos dos botões
+
 btnIniciar.addEventListener("click", iniciarPasseio);
 btnFinalizar.addEventListener("click", finalizarPasseio);
 
-// Atualiza a mensagem quando o intervalo é alterado
+
 selectIntervaloAgua.addEventListener("change", atualizarMensagemLembrete );
 
-// Carrega a mensagem inicial
+
 atualizarMensagemLembrete();
 
-// Carrega os pets ao abrir a página
+
 carregarPets().catch((erro) => {
     console.error("Erro ao carregar pets:", erro);
     statusPasseio.textContent = "Não foi possível carregar os pets.";
